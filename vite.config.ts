@@ -29,9 +29,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
-          mui: ['@mui/material', '@emotion/react', '@emotion/styled'],
-          motion: ['framer-motion', 'gsap'],
+          // Split the WebGL core from its React bindings so both stay lazy-loadable
+          // and below the chunk-size warning threshold. Let Rollup group the
+          // remaining UI vendors naturally to avoid circular chunk imports.
+          three: ['three'],
+          r3f: ['@react-three/fiber', '@react-three/drei'],
         },
       },
     },
