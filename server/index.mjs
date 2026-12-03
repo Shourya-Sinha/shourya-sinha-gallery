@@ -1,0 +1,258 @@
+// Shourya.dev — telemetry + contact backend.
+// Real, privacy-friendly live traffic: random visitor IDs, no IP logging.
+// Storage is a JSON file so it runs anywhere; swap for MongoDB by replacing load/save.
+import express from 'express';
+import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.join(__dirname, 'data');
+const TRAFFIC_FILE = path.join(DATA_DIR, 'traffic.json');
+const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
+const PORT = process.env.PORT || 8787;
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
+/* ------------------------------- State ---------------------------------- */
+
+const blank = () => ({
+  totalViews: 0,
+  day: new Date().toISOString().slice(0, 10),
+  todayViews: 0,
+  visitors: {}, // vid -> { first, last, views }
+  sessions: {}, // sid -> { visitorId, label, lat, lon, section, last }
+  events: [], // { t, type, section, label }
+  buckets: {}, // minuteTs -> count
+});
+
+let state = blank();
+try {
+  if (fs.existsSync(TRAFFIC_FILE)) state = { ...blank(), ...JSON.parse(fs.readFileSync(TRAFFIC_FILE, 'utf8')) };
+} catch (e) {
+  console.error('[traffic] load failed, starting fresh:', e.message);
+}
+
+let messages = [];
+try {
+  if (fs.existsSync(MESSAGES_FILE)) messages = JSON.parse(fs.readFileSync(MESSAGES_FILE, 'utf8'));
+} catch {
+  messages = [];
+}
+
+/* ----------------------------- Persistence ------------------------------- */
+
+let saveTimer = null;
+function persistSoon() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      fs.writeFileSync(TRAFFIC_FILE, JSON.stringify(state));
+    } catch (e) {
+      console.error('[traffic] save failed:', e.message);
+    }
+  }, 1500);
+}
+function persistNow() {
+  try {
+    fs.writeFileSync(TRAFFIC_FILE, JSON.stringify(state));
+  } catch {
+    /* best effort */
+  }
+}
+
+/* ------------------------------- Helpers --------------------------------- */
+
+const ONLINE_WINDOW = 35000;
+const clean = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+const idOk = (v) => typeof v === 'string' && /^[a-zA-Z0-9-]{8,64}$/.test(v);
+const num = (v, min, max) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : 0);
+
+function rolloverDay() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (state.day !== today) {
+    state.day = today;
+    state.todayViews = 0;
+  }
+}
+
+function prune() {
+  const now = Date.now();
+  for (const [sid, s] of Object.entries(state.sessions)) {
+    if (now - s.last > 1000 * 60 * 60 * 6) delete state.sessions[sid];
+  }
+  const cutoff = now - 1000 * 60 * 40;
+  for (const k of Object.keys(state.buckets)) {
+    if (Number(k) < cutoff) delete state.buckets[k];
+  }
+  state.events = state.events.slice(-60);
+}
+
+function snapshot() {
+  rolloverDay();
+  const now = Date.now();
+  const sessions = Object.entries(state.sessions)
+    .filter(([, s]) => now - s.last < ONLINE_WINDOW)
+    .sort((a, b) => b[1].last - a[1].last)
+    .slice(0, 24)
+    .map(([id, s]) => ({ id: id.slice(0, 8), label: s.label, lat: s.lat, lon: s.lon, section: s.section, last: s.last }));
+  const buckets = [];
+  const minute = Math.floor(now / 60000) * 60000;
+  for (let i = 29; i >= 0; i--) {
+    const t = minute - i * 60000;
+    buckets.push({ t, count: state.buckets[t] || 0 });
+  }
+  return {
+    totalViews: state.totalViews,
+    uniqueVisitors: Object.keys(state.visitors).length,
+    online: sessions.length,
+    todayViews: state.todayViews,
+    sessions,
+    events: [...state.events].reverse().slice(0, 40),
+    buckets,
+    serverTime: now,
+  };
+}
+
+/* --------------------------------- SSE ----------------------------------- */
+
+const clients = new Set();
+let broadcastTimer = null;
+function broadcast() {
+  clearTimeout(broadcastTimer);
+  broadcastTimer = setTimeout(() => {
+    const payload = `data: ${JSON.stringify(snapshot())}\n\n`;
+    for (const res of clients) {
+      try {
+        res.write(payload);
+      } catch {
+        clients.delete(res);
+      }
+    }
+  }, 200);
+}
+
+/* --------------------------------- App ----------------------------------- */
+
+const app = express();
+app.disable('x-powered-by');
+app.use(cors());
+app.use(express.json({ limit: '16kb' }));
+
+app.get('/api/health', (_req, res) => res.json({ ok: true, uptime: process.uptime() }));
+
+app.get('/api/traffic', (_req, res) => res.json(snapshot()));
+
+app.get('/api/traffic/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  });
+  res.flushHeaders?.();
+  res.write(`data: ${JSON.stringify(snapshot())}\n\n`);
+  clients.add(res);
+  const ping = setInterval(() => {
+    try {
+      res.write(': ping\n\n');
+    } catch {
+      /* closed */
+    }
+  }, 15000);
+  req.on('close', () => {
+    clearInterval(ping);
+    clients.delete(res);
+  });
+});
+
+app.post('/api/traffic/hit', (req, res) => {
+  const { visitorId, sessionId, section, heartbeat, geo } = req.body || {};
+  if (!idOk(visitorId) || !idOk(sessionId)) return res.status(400).json({ error: 'invalid ids' });
+  const sec = clean(section, 24).replace(/[^a-z-]/gi, '').toLowerCase() || 'home';
+  const label = clean(geo?.label, 48) || 'Unknown region';
+  const lat = num(geo?.lat, -90, 90);
+  const lon = num(geo?.lon, -180, 180);
+  const now = Date.now();
+  rolloverDay();
+
+  const prev = state.sessions[sessionId];
+  // Dedupe rapid repeats (React StrictMode double-mounts, fast re-renders)
+  const duplicate = prev && prev.section === sec && now - prev.last < 1500 && !heartbeat;
+  const counts = !heartbeat && !duplicate;
+
+  state.sessions[sessionId] = { visitorId, label, lat, lon, section: sec, last: now };
+  const v = state.visitors[visitorId] || { first: now, last: now, views: 0 };
+  v.last = now;
+  if (counts) {
+    v.views += 1;
+    state.totalViews += 1;
+    state.todayViews += 1;
+    const minute = Math.floor(now / 60000) * 60000;
+    state.buckets[minute] = (state.buckets[minute] || 0) + 1;
+    state.events.push({ t: now, type: 'VIEW', section: sec, label });
+  }
+  state.visitors[visitorId] = v;
+  prune();
+  persistSoon();
+  if (counts) broadcast();
+  res.json({ ok: true, snapshot: snapshot() });
+});
+
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message, website } = req.body || {};
+  if (clean(website, 200)) return res.status(400).json({ error: 'spam detected' }); // honeypot
+  const n = clean(name, 120).trim();
+  const e = clean(email, 160).trim();
+  const s = clean(subject, 200).trim();
+  const m = clean(message, 6000).trim();
+  if (n.length < 2) return res.status(400).json({ error: 'name too short' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return res.status(400).json({ error: 'invalid email' });
+  if (s.length < 3) return res.status(400).json({ error: 'subject too short' });
+  if (m.length < 10) return res.status(400).json({ error: 'message too short' });
+
+  const now = Date.now();
+  messages.push({ t: now, name: n, email: e, subject: s, message: m });
+  messages = messages.slice(-500);
+  try {
+    fs.writeFileSync(MESSAGES_FILE, JSON.stringify(messages, null, 2));
+  } catch (err) {
+    console.error('[contact] save failed:', err.message);
+    return res.status(500).json({ error: 'storage failure' });
+  }
+  state.events.push({ t: now, type: 'MSG', section: 'contact', label: 'New message' });
+  prune();
+  persistSoon();
+  broadcast();
+  console.log(`[contact] ${new Date(now).toISOString()} — ${n} <${e}>: ${s}`);
+  res.json({ ok: true });
+});
+
+app.get('/api/messages/count', (_req, res) => res.json({ count: messages.length }));
+
+/* ------------------------- Static production serving ---------------------- */
+
+const DIST = path.join(__dirname, '..', 'dist');
+if (fs.existsSync(DIST)) {
+  app.use(express.static(DIST, { maxAge: '1h', index: 'index.html' }));
+  app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html')));
+}
+
+app.use((err, _req, res, _next) => {
+  console.error('[server]', err.message);
+  res.status(400).json({ error: 'bad request' });
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`[telemetry] listening on 0.0.0.0:${PORT} · serving dist: ${fs.existsSync(DIST)}`);
+});
+
+process.on('SIGTERM', () => {
+  persistNow();
+  process.exit(0);
+});
+process.on('SIGINT', () => {
+  persistNow();
+  process.exit(0);
+});
