@@ -26,6 +26,7 @@ export interface TrafficSnapshot {
   uniqueVisitors: number;
   online: number;
   todayViews: number;
+  baseline: number;
   sessions: TrafficSession[];
   events: TrafficEvent[];
   buckets: TrafficBucket[];
@@ -37,6 +38,7 @@ export const emptySnapshot: TrafficSnapshot = {
   uniqueVisitors: 0,
   online: 0,
   todayViews: 0,
+  baseline: 0,
   sessions: [],
   events: [],
   buckets: [],

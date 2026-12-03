@@ -5,6 +5,7 @@ import Reveal from './ui/Reveal';
 import TiltCard from './ui/TiltCard';
 import Counter from './ui/Counter';
 import SectionHeading from './ui/SectionHeading';
+import ParticlePortrait from './ParticlePortrait';
 
 const ICONS: Record<string, typeof Layers> = { Layers, Smartphone, BrainCircuit, ShieldCheck, ServerCog };
 
@@ -28,14 +29,7 @@ export default function About() {
               <div className="glass scanline relative overflow-hidden rounded-3xl p-4">
                 <div className="pointer-events-none absolute inset-x-8 top-6 h-40 rounded-full bg-neon/15 blur-[70px]" aria-hidden />
                 <div className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-[#0b0c11] to-[#12060c]">
-                  <img
-                    src="/profile.jpg"
-                    alt={`${identity.name} — ${identity.title}`}
-                    className="mx-auto h-[440px] w-auto object-contain sm:h-[500px]"
-                    loading="lazy"
-                    width={880}
-                    height={1206}
-                  />
+                  <ParticlePortrait src="/profile.jpg" alt={`${identity.name} — ${identity.title}`} />
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08090d] to-transparent" />
                 </div>
                 {floatingTags.map((t) => (

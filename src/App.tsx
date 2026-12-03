@@ -6,6 +6,7 @@ import { navSections } from '@/data/profile';
 import Loader from '@/components/Loader';
 import Cursor from '@/components/Cursor';
 import Navbar from '@/components/Navbar';
+import VisitorBadge from '@/components/VisitorBadge';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
@@ -28,6 +29,7 @@ function Shell() {
     <>
       <Cursor />
       <Navbar active={active} />
+      <VisitorBadge />
       <main>
         <Hero />
         <About />

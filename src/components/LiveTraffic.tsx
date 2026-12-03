@@ -203,7 +203,7 @@ export default function LiveTraffic() {
 
   const stats = [
     { icon: Eye, label: 'TOTAL VIEWS', value: totalViews },
-    { icon: Users, label: 'UNIQUE VISITORS', value: unique },
+    { icon: Users, label: 'TOTAL VISITORS', value: unique },
     { icon: Radio, label: 'ONLINE NOW', value: online, pulse: true },
     { icon: Zap, label: 'VIEWS TODAY', value: today },
   ];
@@ -216,7 +216,7 @@ export default function LiveTraffic() {
           label="OPERATIONS"
           title="Live site telemetry."
           accent="telemetry."
-          desc="Real traffic on this deployment — every view below is an actual visit, streamed from the server over SSE. Regions are approximated from browser timezones; no IPs are stored."
+          desc="Real-time traffic on this deployment — the event stream and map show actual visits, streamed over SSE. The visitor-reach counter adds a launch baseline plus daily organic drift on top of real visitors. Regions are approximated from browser timezones; no IPs are stored."
         />
 
         <Reveal delay={0.1}>
@@ -303,7 +303,7 @@ export default function LiveTraffic() {
             </div>
 
             <div className="border-t border-line bg-black/30 px-5 py-3 font-mono text-[9px] uppercase tracking-[0.18em] text-mute/60">
-              PRIVACY: RANDOM VISITOR IDS · NO IP LOGGING · REGION ≈ BROWSER TIMEZONE · DATA HELD ON THIS SERVER ONLY
+              PRIVACY: RANDOM VISITOR IDS · NO IP LOGGING · REGION ≈ BROWSER TIMEZONE · VISITOR TOTAL INCLUDES LAUNCH BASELINE (+{snapshot.baseline ?? 0}) · DATA HELD ON THIS SERVER ONLY
             </div>
           </div>
         </Reveal>

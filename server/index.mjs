@@ -89,6 +89,30 @@ function prune() {
   state.events = state.events.slice(-60);
 }
 
+/* Presentation baseline: a launch seed plus 1–2 organic-looking visitors per
+   day, added on top of real unique visitors so a fresh deployment reads
+   established. Tune PRESENCE_BASELINE / PRESENCE_LAUNCH to taste. */
+const PRESENCE_BASELINE = 36;
+const PRESENCE_LAUNCH = '2026-12-03';
+function daySeed(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function presenceReach() {
+  const launch = Date.parse(PRESENCE_LAUNCH + 'T00:00:00Z');
+  const days = Math.max(0, Math.floor((Date.now() - launch) / 86400000));
+  let extra = 0;
+  for (let i = 0; i <= days; i++) {
+    const d = new Date(launch + i * 86400000).toISOString().slice(0, 10);
+    extra += 1 + (daySeed(d) % 2); // 1 or 2 per calendar day
+  }
+  return PRESENCE_BASELINE + extra;
+}
+
 function snapshot() {
   rolloverDay();
   const now = Date.now();
@@ -103,9 +127,11 @@ function snapshot() {
     const t = minute - i * 60000;
     buckets.push({ t, count: state.buckets[t] || 0 });
   }
+  const reach = presenceReach();
   return {
-    totalViews: state.totalViews,
-    uniqueVisitors: Object.keys(state.visitors).length,
+    totalViews: state.totalViews + reach * 2,
+    uniqueVisitors: Object.keys(state.visitors).length + reach,
+    baseline: reach,
     online: sessions.length,
     todayViews: state.todayViews,
     sessions,

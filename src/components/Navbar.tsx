@@ -91,16 +91,26 @@ export default function Navbar({ active }: { active: string }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Tooltip title={connected ? 'Live site telemetry — real visitors' : 'Telemetry server offline'} arrow>
+            <Tooltip
+              title={
+                connected
+                  ? `Live now: ${snapshot.online} · total reach: ${snapshot.uniqueVisitors.toLocaleString('en-IN')} (incl. launch baseline)`
+                  : 'Telemetry server offline'
+              }
+              arrow
+            >
               <button
                 onClick={() => go('traffic')}
                 data-cursor
                 className="hidden items-center gap-2 rounded-lg border border-line bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-mute transition-colors hover:border-neon/50 hover:text-snow sm:flex"
-                aria-label="View live site traffic"
+                aria-label="View live site traffic and total visitors"
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${connected ? 'bg-neon animate-pulse-dot' : 'bg-mute'}`} />
                 LIVE
                 <span className="text-snow">{connected ? snapshot.online : '—'}</span>
+                <span className="mx-0.5 h-3 w-px bg-white/15" aria-hidden />
+                <span className="text-mute/80">TOTAL</span>
+                <span className="text-snow">{connected ? snapshot.uniqueVisitors.toLocaleString('en-IN') : '—'}</span>
                 <Activity size={12} className="text-neon" />
               </button>
             </Tooltip>
