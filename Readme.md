@@ -31,6 +31,16 @@ React Three Fiber · Drei · Framer Motion · GSAP · Lucide · Express (SSE tel
 - **Services console** — 13 modules; "Request this" pre-fills the contact form subject.
 - **Contact uplink** — validated glass form posting to the Express backend (stored in
   `server/data/messages.json`), honeypot spam trap, animated success state, live IST clock.
+- **Visitor telemetry orb** — fixed top-right crimson orb showing only the visitor's country
+  flag/code; hover, tap or focus springs it open into a sticky panel with browser + version, OS,
+  device + screen, approx. latitude/longitude, language, local time, network and session info.
+  Everything is read client-side from the visitor's own browser; location is timezone-approximated.
+- **Particle portrait** — the About photograph reconstructs from ~3–4k crimson particles sampled
+  from the image itself: they fly in from a scattered halo on scroll-in, lock to ~95% clarity
+  ("IDENTITY LOCK 100%"), then keep a live mouse-repelled shimmer. Reduced-motion shows it instantly.
+- **Reach counter** — the navbar pill shows LIVE online plus TOTAL reach. The server adds a
+  configurable launch baseline (`PRESENCE_BASELINE`, default 36) plus 1–2 visitors/day of organic
+  drift on top of real unique visitors; the dashboard footnote discloses the baseline.
 - Floating glass navbar with active-section indicator + live visitor pill, boot loader,
   custom cursor (fine pointers only), 2D particle network, scroll reveals, animated
   counters, reduced-motion support, keyboard navigation, responsive to mobile.

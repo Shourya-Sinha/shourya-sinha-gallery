@@ -4,6 +4,7 @@ export interface GeoPoint {
   label: string;
   lat: number;
   lon: number;
+  cc?: string;
 }
 
 const TZ: Record<string, GeoPoint> = {
@@ -100,7 +101,15 @@ export function geoFromTimeZone(tz: string, seed: string): GeoPoint {
   // Deterministic per-session jitter so multiple visitors from one region don't stack.
   const jLat = ((h % 1000) / 1000 - 0.5) * 5;
   const jLon = (((h >> 10) % 1000) / 1000 - 0.5) * 5;
-  return { label: base.label, lat: base.lat + jLat, lon: base.lon + jLon };
+  const m = base.label.match(/,\s*([A-Z]{2})$/);
+  const cc = m ? m[1] : tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' ? 'IN' : '';
+  return { label: base.label, lat: base.lat + jLat, lon: base.lon + jLon, cc };
+}
+
+/** Regional-indicator flag emoji for an ISO country code (unknown → globe). */
+export function flagEmoji(cc?: string): string {
+  if (!cc || cc.length !== 2) return '🌐';
+  return String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 }
 
 export const HOME_NODE: GeoPoint = { label: 'Patna, IN', lat: 25.61, lon: 85.14 };
