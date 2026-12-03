@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+*.local
+.DS_Store
+server/data/*.json
+.env
+.env.*
+npm-debug.log*
+*.tsbuildinfo
