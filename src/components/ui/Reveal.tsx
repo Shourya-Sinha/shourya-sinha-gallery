@@ -10,7 +10,7 @@ interface Props {
 }
 
 /** Scroll-into-view reveal with reduced-motion support. */
-export default function Reveal({ children, delay = 0, y = 26, className = '', once = true }: Props) {
+export default function Reveal({ children, delay = 0, y = 26, className = '', once = false }: Props) {
   const reduced = useReducedMotion();
   return (
     <motion.div

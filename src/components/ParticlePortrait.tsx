@@ -165,6 +165,23 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
       raf = requestAnimationFrame(paint);
     };
 
+    // Replay the full particle assembly every time the portrait re-enters view.
+    const restart = () => {
+      startT = performance.now();
+      for (const pt of particles) {
+        pt.ox = 0;
+        pt.oy = 0;
+        pt.vx = 0;
+        pt.vy = 0;
+      }
+      img.style.opacity = '0';
+      setLock(0);
+      started = true;
+      running = true;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(paint);
+    };
+
     const image = new Image();
     image.onload = () => {
       if (disposed) return;
@@ -180,7 +197,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
       }
       img.style.opacity = '0';
       const rect = wrap.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) start();
+      if (rect.top < window.innerHeight && rect.bottom > 0) restart();
     };
     image.src = src;
 
@@ -188,11 +205,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
       ([entry]) => {
         if (reduced) return;
         if (entry.isIntersecting) {
-          if (!started) start();
-          else if (!running) {
-            running = true;
-            raf = requestAnimationFrame(paint);
-          }
+          if (particles.length > 0) restart();
         } else {
           running = false;
           cancelAnimationFrame(raf);
@@ -204,13 +217,8 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
 
     const ro = new ResizeObserver(() => {
       if (disposed || !image.complete) return;
-      const wasAssembled = started && performance.now() - startT > 2600;
       build();
-      if (started) startT = wasAssembled ? performance.now() - 4000 : performance.now();
-      if (!running && !reduced) {
-        running = true;
-        raf = requestAnimationFrame(paint);
-      }
+      if (started && !reduced) restart();
     });
     ro.observe(wrap);
 

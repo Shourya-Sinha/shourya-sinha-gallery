@@ -11,7 +11,7 @@ interface Props {
 /** Animated counter that runs once when scrolled into view. */
 export default function Counter({ value, suffix = '', duration = 1.4, className = '' }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const inView = useInView(ref, { once: false, margin: '-40px' });
   const reduced = useReducedMotion();
   const [display, setDisplay] = useState(0);
 

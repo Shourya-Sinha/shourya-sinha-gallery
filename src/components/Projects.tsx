@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Tooltip } from '@mui/material';
 import { ArrowUpRight, CheckCircle2, GitBranch } from 'lucide-react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
@@ -45,7 +45,14 @@ export default function Projects() {
         />
 
         {/* Central core + connectors */}
-        <div ref={wrapRef} className="relative mx-auto mt-6 h-[300px] max-w-3xl sm:h-[360px]">
+        <motion.div
+          ref={wrapRef}
+          initial={{ opacity: 0, scale: 0.92 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+          className="relative mx-auto mt-6 h-[300px] max-w-3xl sm:h-[360px]"
+        >
           <Suspense fallback={null}>
             <CoreScene active={sceneActive} reduced={reduced} />
           </Suspense>
@@ -64,7 +71,7 @@ export default function Projects() {
               ))}
             </svg>
           )}
-        </div>
+        </motion.div>
 
         {/* Project cards */}
         <div className="mt-12 grid items-stretch gap-6 lg:mt-16 lg:grid-cols-3">

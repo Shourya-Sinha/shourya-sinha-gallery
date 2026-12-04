@@ -29,7 +29,7 @@ export default function About() {
               <div className="glass scanline relative overflow-hidden rounded-3xl p-4">
                 <div className="pointer-events-none absolute inset-x-8 top-6 h-40 rounded-full bg-neon/15 blur-[70px]" aria-hidden />
                 <div className="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-[#0b0c11] to-[#12060c]">
-                  <ParticlePortrait src="/profile.jpg" alt={`${identity.name} — ${identity.title}`} />
+                  <ParticlePortrait src="/profile-half.jpg" alt={`${identity.name} — ${identity.title}`} />
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08090d] to-transparent" />
                 </div>
                 {floatingTags.map((t) => (

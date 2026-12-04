@@ -54,7 +54,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-4">
         {/* ------------------------------- Copy ------------------------------- */}
-        <motion.div variants={container} initial="hidden" animate="show">
+        <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: false, amount: 0.25 }}>
           <motion.p variants={item} className="mono-label flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-neon animate-pulse-dot" />
             {identity.tagline}
@@ -107,8 +107,9 @@ export default function Hero() {
         <motion.div
           ref={wrapRef}
           initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, delay: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 1.1, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] }}
           className="relative h-[400px] select-none sm:h-[480px] lg:h-[660px]"
         >
           <Suspense fallback={<div className="flex h-full items-center justify-center font-mono text-[11px] text-mute">INITIALIZING ORBITAL VIEW…</div>}>
