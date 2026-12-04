@@ -25,8 +25,8 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /**
  * The portrait is reconstructed from crimson particles: on first scroll into
  * view, ~3–4k sampled photo pixels fly in from a scattered halo and lock into
- * place, then cross-fade to the real photograph at ~95% clarity while a live
- * particle shimmer (mouse-repelled) keeps hovering on top.
+ * place, then settle into a particle-built render: the photograph holds at
+ * ~70% visibility beneath a live, mouse-repelled crimson particle overlay.
  */
 export default function ParticlePortrait({ src, alt }: { src: string; alt: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -113,8 +113,8 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
     const paint = (now: number) => {
       const p = (now - startT) / 2600;
       const assemble = clamp01(p);
-      img.style.opacity = String(clamp01((assemble - 0.45) / 0.55) * 0.95);
-      const baseAlpha = assemble < 1 ? 0.9 : Math.max(0.2, 0.9 - (p - 1) * 1.8);
+      img.style.opacity = String(clamp01((assemble - 0.45) / 0.55) * 0.7);
+      const baseAlpha = assemble < 1 ? 0.9 : Math.max(0.6, 0.9 - (p - 1) * 1.2);
       ctx.clearRect(0, 0, W, H);
       for (const pt of particles) {
         const local = clamp01((assemble - pt.delay * 0.4) / 0.6);
@@ -146,7 +146,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
         const cr = (pt.cr + (pt.r - pt.cr) * e) | 0;
         const cg = (pt.cg + (pt.g - pt.cg) * e) | 0;
         const cb = (pt.cb + (pt.b - pt.cb) * e) | 0;
-        const twinkle = assemble >= 1 ? 0.55 + 0.45 * Math.sin(now * 0.002 + pt.tw) : 1;
+        const twinkle = assemble >= 1 ? 0.7 + 0.3 * Math.sin(now * 0.002 + pt.tw) : 1;
         ctx.fillStyle = `rgba(${cr},${cg},${cb},${(baseAlpha * twinkle).toFixed(3)})`;
         ctx.fillRect(x, y, ps, ps);
       }
@@ -187,7 +187,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
       if (disposed) return;
       build();
       if (reduced) {
-        img.style.opacity = '0.95';
+        img.style.opacity = '0.7';
         setLock(100);
         // one static shimmer pass
         startT = performance.now() - 4000;
@@ -252,7 +252,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
         src={src}
         alt={alt}
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ opacity: 0.95 }}
+        style={{ opacity: 0.7 }}
         width={880}
         height={1206}
       />
@@ -260,6 +260,7 @@ export default function ParticlePortrait({ src, alt }: { src: string; alt: strin
       <div className="pointer-events-none absolute bottom-2 left-2 font-mono text-[9px] uppercase tracking-[0.2em] text-neon/90">
         <span className="mr-2">IDENTITY LOCK</span>
         <span className="tabular-nums text-snow">{lock}%</span>
+        <span className="ml-2 text-mute">· VIS 70%</span>
         <span className="mt-1 block h-px w-24 bg-white/15">
           <span className="block h-full bg-neon shadow-glow transition-[width] duration-150" style={{ width: `${lock}%` }} />
         </span>
