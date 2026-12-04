@@ -9,14 +9,14 @@ import Reveal from './ui/Reveal';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
 import TechIcon from './TechIcon';
-import { WorkforceMockup, CommerceMockup, ClassifierMockup } from './mockups';
+import { GraphMockup, StreamMockup, FridayMockup } from './mockups';
 
 const CoreScene = lazy(() => import('@/scene/CoreScene'));
 
 const MOCKUPS = {
-  workforce: WorkforceMockup,
-  commerce: CommerceMockup,
-  classifier: ClassifierMockup,
+  graph: GraphMockup,
+  stream: StreamMockup,
+  friday: FridayMockup,
 };
 
 export default function Projects() {
@@ -40,7 +40,7 @@ export default function Projects() {
           label="FEATURED BUILDS"
           title="Systems in production."
           accent="production."
-          desc="Every card below is a live miniature — approve an advance, add to a cart, probe a URL. Real interactions, real products."
+          desc="Every card below is a live miniature — trace an attack path, run the stream deck, talk to Friday. Real repositories, real interactions."
           align="center"
         />
 
@@ -108,10 +108,21 @@ export default function Projects() {
                           </Tooltip>
                         ))}
                       </div>
-                      <div className="mt-4 flex items-center justify-between">
+                      <div className="mt-4 flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-mute/80">
                           <GitBranch size={11} className="text-neon" /> {p.badge}
                         </span>
+                        {p.github && (
+                          <a
+                            href={p.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            data-cursor
+                            className="flex shrink-0 items-center gap-1 rounded-lg border border-line bg-white/[0.03] px-2.5 py-1.5 font-mono text-[9px] uppercase tracking-wider text-snow transition-all hover:border-neon/60 hover:text-neon"
+                          >
+                            <SiGithub size={11} /> Source <ArrowUpRight size={10} className="text-neon" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -134,7 +145,7 @@ export default function Projects() {
             <ArrowUpRight size={14} className="text-neon" />
           </a>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mute/60">
-            Client codebases are private — walkthroughs available on request
+            Public repos link straight to source · private builds walk through on request
           </p>
         </Reveal>
       </div>

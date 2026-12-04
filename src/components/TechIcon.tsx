@@ -4,6 +4,8 @@ import {
   SiHtml5, SiCss3, SiBootstrap, SiSocketdotio, SiJsonwebtokens, SiJavascript, SiPython,
   SiC, SiGnubash, SiScikitlearn, SiTensorflow, SiNumpy, SiPandas, SiGit, SiGithub,
   SiPostman, SiDocker, SiLinux, SiFlutter, SiTypescript, SiThreedotjs,
+  SiPostgresql, SiPrisma, SiSqlite, SiAntdesign, SiAxios, SiFastapi, SiTelegram,
+  SiVite, SiAndroid, SiApple,
 } from '@icons-pack/react-simple-icons';
 import {
   Webhook, UserCheck, Network, Boxes, LockKeyhole, KeyRound, Shield, MonitorCog,
@@ -42,6 +44,16 @@ const MAP: Record<string, IconCmp> = {
   SiFlutter: SiFlutter as IconCmp,
   SiTypescript: SiTypescript as IconCmp,
   SiThreedotjs: SiThreedotjs as IconCmp,
+  SiPostgresql: SiPostgresql as IconCmp,
+  SiPrisma: SiPrisma as IconCmp,
+  SiSqlite: SiSqlite as IconCmp,
+  SiAntdesign: SiAntdesign as IconCmp,
+  SiAxios: SiAxios as IconCmp,
+  SiFastapi: SiFastapi as IconCmp,
+  SiTelegram: SiTelegram as IconCmp,
+  SiVite: SiVite as IconCmp,
+  SiAndroid: SiAndroid as IconCmp,
+  SiApple: SiApple as IconCmp,
   Webhook, UserCheck, Network, Boxes, LockKeyhole, KeyRound, Shield, MonitorCog, Wifi, Router,
   Windows: Monitor,
 };

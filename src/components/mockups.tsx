@@ -238,3 +238,148 @@ export function ClassifierMockup() {
     </div>
   );
 }
+
+/* --------------------- Attack-path graph mockup (flagship) ------------------ */
+
+export function GraphMockup() {
+  const [traced, setTraced] = useState(false);
+  const nodes = [
+    { id: 'NET', x: 18, y: 30, label: 'Internet' },
+    { id: 'DMZ', x: 46, y: 18, label: 'DMZ' },
+    { id: 'APP', x: 46, y: 62, label: 'App tier' },
+    { id: 'ID', x: 74, y: 40, label: 'Identity' },
+    { id: 'DB', x: 90, y: 74, label: 'Crown jewels' },
+  ];
+  const edges: [string, string][] = [['NET', 'DMZ'], ['NET', 'APP'], ['DMZ', 'ID'], ['APP', 'ID'], ['ID', 'DB'], ['APP', 'DB']];
+  const critical = new Set(['NET', 'APP', 'ID', 'DB']);
+  const pos = (id: string) => nodes.find((n) => n.id === id)!;
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-br from-[#0a0c12] via-[#0e0a14] to-[#160a12] p-3">
+      <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-neon/15 blur-3xl" />
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[8px] uppercase tracking-widest text-neon">ATTACK GRAPH · v2.5</p>
+        <span className="rounded border border-neon/30 bg-neon/10 px-1.5 py-0.5 font-mono text-[6.5px] text-neon">121 ENGINES</span>
+      </div>
+      <svg viewBox="0 0 100 90" className="mt-1 w-full flex-1" aria-hidden>
+        {edges.map(([a, b], i) => {
+          const A = pos(a), B = pos(b);
+          const hot = traced && critical.has(a) && critical.has(b);
+          const d = `M${A.x} ${A.y} L${B.x} ${B.y}`;
+          return (
+            <g key={i}>
+              <path d={d} stroke={hot ? 'rgba(255,23,79,0.85)' : 'rgba(255,255,255,0.14)'} strokeWidth={hot ? 1.1 : 0.6} fill="none" />
+              {hot && (
+                <circle r="1.4" fill="#FF174F" style={{ filter: 'drop-shadow(0 0 3px rgba(255,23,79,0.9))' }}>
+                  <animateMotion dur={`${1.4 + i * 0.2}s`} repeatCount="indefinite" path={d} />
+                </circle>
+              )}
+            </g>
+          );
+        })}
+        {nodes.map((n) => {
+          const hot = traced && critical.has(n.id);
+          return (
+            <g key={n.id}>
+              <circle cx={n.x} cy={n.y} r={n.id === 'DB' ? 4 : 3} fill={hot ? '#FF174F' : '#1c2030'} stroke={hot ? '#ff5c84' : 'rgba(255,255,255,0.3)'} strokeWidth="0.7" />
+              <text x={n.x} y={n.y - 5.5} textAnchor="middle" fontSize="3.4" fontFamily="JetBrains Mono, monospace" fill={hot ? '#ff8aa6' : '#9698A5'}>{n.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setTraced((v) => !v)}
+          className={`flex items-center gap-1 rounded-md px-2.5 py-1.5 font-mono text-[7.5px] font-bold uppercase tracking-wider transition-all ${
+            traced ? 'bg-emerald-500/20 text-emerald-300' : 'bg-neon text-white shadow-glow hover:bg-neon2'
+          }`}
+        >
+          <ScanLine size={9} /> {traced ? 'Critical path traced' : 'Trace critical path'}
+        </button>
+        <span className="font-mono text-[6.5px] uppercase tracking-wider text-mute/70">
+          {traced ? 'Dijkstra · Internet → crown jewels' : 'BOT scheduler · autonomous'}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------- StreamNova media mockup -------------------------- */
+
+export function StreamMockup() {
+  const [playing, setPlaying] = useState(true);
+  const bars = [40, 70, 55, 85, 60, 95, 50, 75, 65, 88, 58, 72];
+  return (
+    <div className="relative flex h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0b0a12] via-[#120a16] to-[#1a0a14] p-4">
+      <div className="pointer-events-none absolute -left-8 top-1/3 h-32 w-32 rounded-full bg-[#5c7cff]/15 blur-3xl" />
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[8px] uppercase tracking-widest text-neon">STREAMNOVA</p>
+        <span className="flex items-center gap-1 font-mono text-[6.5px] text-mute">
+          <span className={`h-1.5 w-1.5 rounded-full ${playing ? 'bg-neon animate-pulse-dot' : 'bg-mute'}`} />
+          {playing ? 'ON AIR' : 'PAUSED'}
+        </span>
+      </div>
+      {/* Video frame */}
+      <div className="relative mt-2 flex-1 overflow-hidden rounded-lg border border-white/12 bg-black/50">
+        <div className="absolute inset-0 grid-bg opacity-40" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <button
+            onClick={() => setPlaying((v) => !v)}
+            aria-label={playing ? 'Pause preview' : 'Play preview'}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-neon/50 bg-neon/20 text-neon backdrop-blur-sm transition-all hover:scale-110 hover:bg-neon/30"
+          >
+            {playing ? <span className="flex gap-1"><span className="h-3 w-1 bg-neon" /><span className="h-3 w-1 bg-neon" /></span> : <span className="ml-0.5 h-0 w-0 border-y-[6px] border-l-[9px] border-y-transparent border-l-neon" />}
+          </button>
+        </div>
+        <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[6px] uppercase tracking-wider text-mute">VIDEO · 1080p</span>
+      </div>
+      {/* Audio waveform */}
+      <div className="mt-2 flex h-9 items-end gap-[3px] rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1.5">
+        {bars.map((h, i) => (
+          <div
+            key={i}
+            className="flex-1 rounded-sm bg-gradient-to-t from-neon/80 to-[#5c7cff]/50 transition-all duration-500"
+            style={{ height: playing ? `${h}%` : '18%', transitionDelay: `${i * 40}ms` }}
+          />
+        ))}
+      </div>
+      <p className="mt-1.5 font-mono text-[6.5px] uppercase tracking-wider text-mute/60">Audio + video · one platform</p>
+    </div>
+  );
+}
+
+/* --------------------------- Friday assistant mockup ------------------------ */
+
+export function FridayMockup() {
+  const [asked, setAsked] = useState(false);
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-br from-[#0a0b10] via-[#0e0a12] to-[#140a10] p-4">
+      <div className="pointer-events-none absolute -right-8 bottom-0 h-32 w-32 rounded-full bg-neon/12 blur-3xl" />
+      <div className="flex items-center gap-2">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-neon/50 bg-neon/15">
+          <TerminalSquare size={11} className="text-neon" />
+        </span>
+        <div>
+          <p className="font-display text-[11px] font-bold text-snow">FRIDAY</p>
+          <p className="font-mono text-[6.5px] uppercase tracking-widest text-emerald-400">● LOCAL · OFFLINE</p>
+        </div>
+      </div>
+      <div className="mt-3 flex-1 space-y-2">
+        <div className="ml-auto max-w-[80%] rounded-lg rounded-tr-sm border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[8.5px] text-snow/90">
+          Friday, what can you do?
+        </div>
+        <div className={`max-w-[88%] rounded-lg rounded-tl-sm border border-neon/25 bg-neon/8 px-2.5 py-1.5 text-[8.5px] text-snow/90 transition-all duration-500 ${asked ? 'opacity-100' : 'opacity-70'}`}>
+          {asked
+            ? 'I run entirely on your machine — files, automation, answers. Nothing leaves your device.'
+            : 'Running locally. Ask me anything — no cloud, no keys.'}
+        </div>
+      </div>
+      <button
+        onClick={() => setAsked((v) => !v)}
+        className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-md border border-neon/40 bg-neon/10 py-1.5 font-mono text-[7.5px] uppercase tracking-wider text-neon transition-all hover:bg-neon/20"
+      >
+        <TerminalSquare size={9} /> {asked ? 'Reset conversation' : 'Ask Friday'}
+      </button>
+      <p className="mt-1.5 text-center font-mono text-[6.5px] uppercase tracking-wider text-mute/60">Personal · local-first · private</p>
+    </div>
+  );
+}
