@@ -33,19 +33,21 @@ function Shell() {
       <Cursor />
       <Navbar active={active} />
       <VisitorBadge />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Delivered />
-        <LiveTraffic />
-        <Certifications />
-        <Services />
-        <Contact />
-      </main>
-      <Footer />
+      <div className="relative z-10">
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Skills />
+          <Projects />
+          <Delivered />
+          <LiveTraffic />
+          <Certifications />
+          <Services />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

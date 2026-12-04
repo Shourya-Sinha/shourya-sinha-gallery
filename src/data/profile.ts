@@ -220,9 +220,10 @@ export interface Project {
   overview: string;
   features: string[];
   stack: { name: string; icon: string }[];
-  mockup: 'graph' | 'stream' | 'friday';
+  mockup: 'workforce' | 'classifier' | 'graph' | 'stream' | 'friday';
   github?: string;
   live?: string;
+  private?: boolean;
 }
 
 export const projects: Project[] = [
@@ -255,8 +256,61 @@ export const projects: Project[] = [
     github: 'https://github.com/Shourya-Sinha/Intelligent-Graph-Based-Attack-Path-Discovery',
   },
   {
-    id: 'streamnova',
+    id: 'workforce',
     index: '02',
+    title: 'Workforce & Finance Management Platform',
+    kind: 'ENTERPRISE / MOBILE + WEB',
+    badge: 'CLIENT · PRIVATE CODEBASE',
+    overview:
+      'A workforce operations platform covering people, attendance, money and approvals — with encrypted document storage and financial visibility across sites.',
+    features: [
+      'Employee management & onboarding',
+      'Attendance tracking',
+      'Salary and advance management',
+      'Approval workflows',
+      'AES-encrypted employee documents',
+      'Financial dashboards',
+      'Site expenditure & revenue tracking',
+    ],
+    stack: [
+      { name: 'React Native', icon: 'SiReact' },
+      { name: 'Node.js', icon: 'SiNodedotjs' },
+      { name: 'Express.js', icon: 'SiExpress' },
+      { name: 'MongoDB', icon: 'SiMongodb' },
+      { name: 'JWT', icon: 'SiJsonwebtokens' },
+      { name: 'AES', icon: 'LockKeyhole' },
+      { name: 'Redux', icon: 'SiRedux' },
+    ],
+    mockup: 'workforce',
+    private: true,
+  },
+  {
+    id: 'classifier',
+    index: '03',
+    title: 'Adversarial Attack & Self-Improving URL Classifier',
+    kind: 'AI / SECURITY RESEARCH',
+    badge: 'RESEARCH · MCA CYBERSECURITY',
+    overview:
+      'A malicious-URL classifier studied under adversarial perturbation — probing model weaknesses and retraining iteratively so the model improves against its own attackers.',
+    features: [
+      'Malicious URL classification',
+      'Adversarial perturbation evaluation',
+      'Model weakness analysis',
+      'Iterative retraining',
+    ],
+    stack: [
+      { name: 'Python', icon: 'SiPython' },
+      { name: 'Scikit-Learn', icon: 'SiScikitlearn' },
+      { name: 'TensorFlow', icon: 'SiTensorflow' },
+      { name: 'NumPy', icon: 'SiNumpy' },
+      { name: 'Pandas', icon: 'SiPandas' },
+    ],
+    mockup: 'classifier',
+    private: true,
+  },
+  {
+    id: 'streamnova',
+    index: '04',
     title: 'StreamNova',
     kind: 'AUDIO + VIDEO / PLATFORM',
     badge: 'PRODUCTION · PRIVATE CODEBASE',
@@ -268,10 +322,11 @@ export const projects: Project[] = [
     ],
     stack: [],
     mockup: 'stream',
+    private: true,
   },
   {
     id: 'friday',
-    index: '03',
+    index: '05',
     title: 'Friday — Personal Digital Assistant',
     kind: 'PERSONAL AI / LOCAL ASSISTANT',
     badge: 'PERSONAL · LOCAL-FIRST · PRIVATE',
@@ -283,6 +338,7 @@ export const projects: Project[] = [
     ],
     stack: [],
     mockup: 'friday',
+    private: true,
   },
 ];
 
