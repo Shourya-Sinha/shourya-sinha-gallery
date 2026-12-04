@@ -45,8 +45,10 @@ export default function Contact() {
   // Service cards prefill the subject line
   useEffect(() => {
     const onPrefill = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail;
-      setForm((f) => ({ ...f, subject: `Service inquiry: ${detail}` }));
+      const detail = (e as CustomEvent<string | { subject?: string; message?: string }>).detail;
+      const subject = typeof detail === 'string' ? `Service inquiry: ${detail}` : detail?.subject ?? '';
+      const message = typeof detail === 'object' && detail?.message ? detail.message : undefined;
+      setForm((f) => ({ ...f, subject, ...(message ? { message } : {}) }));
       setStatus('idle');
       window.setTimeout(() => subjectRef.current?.focus({ preventScroll: true }), 650);
     };

@@ -50,7 +50,7 @@ export default function EcgSignal() {
       }
       ctx.strokeStyle = color;
       ctx.globalAlpha = alpha;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.7;
       ctx.shadowColor = color;
       ctx.shadowBlur = glow;
       ctx.stroke();
@@ -67,10 +67,10 @@ export default function EcgSignal() {
       const offset = time * 0.085;
       const baseY = h * 0.72;
       const amp = Math.min(90, h * 0.085);
-      trace(baseY, amp, period, offset, '#ff174f', 0.34, 12);
+      trace(baseY, amp, period, offset, '#ff174f', 0.5, 16);
 
       // Faint blue channel — upper area, slower drift.
-      trace(h * 0.24, amp * 0.5, period * 1.6, time * 0.05 + 200, '#5c7cff', 0.12, 8);
+      trace(h * 0.24, amp * 0.5, period * 1.6, time * 0.05 + 200, '#5c7cff', 0.18, 10);
 
       // Pulse head riding the main trace.
       const headX = w * 0.86;
