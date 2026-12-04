@@ -8,3 +8,4 @@ server/data/*.json
 .env.*
 npm-debug.log*
 *.tsbuildinfo
+.venv-pdf/

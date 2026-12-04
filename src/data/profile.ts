@@ -300,7 +300,21 @@ export const projects: Project[] = [
   },
 ];
 
-export const education = [
+export interface Credential {
+  id: string;
+  title: string;
+  issuer: string;
+  period: string;
+  status: string;
+  detail: string;
+  icon: string;
+  note: string;
+  image?: string;
+  pdf?: string;
+  credential?: string;
+}
+
+export const education: Credential[] = [
   {
     id: 'mca',
     title: 'MCA in Cybersecurity',
@@ -323,26 +337,109 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export const certifications: Credential[] = [
   {
-    id: 'infosys',
-    title: 'React.js & Node.js',
+    id: 'nvidia-cabling',
+    title: 'Structured Cabling for AI Factories',
+    issuer: 'NVIDIA',
+    period: '2026',
+    status: 'Certified',
+    detail: 'Issued 03 Dec 2026',
+    icon: 'Award',
+    note: 'NVIDIA certificate of completion for structured cabling design in AI-factory / data-centre environments.',
+    image: '/certificates/nvidia-structured-cabling.jpg',
+    pdf: '/certificates/nvidia-structured-cabling.pdf',
+    credential: 'NVIDIA Global Education Services',
+  },
+  {
+    id: 'amrita-devops',
+    title: 'Why DevOps? Breaking Down Silos, Building Success',
+    issuer: 'Amrita Vishwa Vidyapeetham · AHEAD CS',
+    period: '2025',
+    status: 'Participation',
+    detail: '30 May 2025 · Webinar',
+    icon: 'Award',
+    note: 'Certificate of participation in the DevOps webinar hosted by Amrita AHEAD CS with industry speakers from HeyCloud and Oracle.',
+    image: '/certificates/amrita-devops.jpg',
+    pdf: '/certificates/amrita-devops.pdf',
+    credential: 'Amrita AHEAD CS',
+  },
+  {
+    id: 'internshala-backend',
+    title: 'Back-end Web Development',
+    issuer: 'Internshala',
+    period: '2024',
+    status: 'Certified',
+    detail: '08 Apr 2024',
+    icon: 'Award',
+    note: 'Full-stack backend training: Node + Express, RESTful APIs, MongoDB/MySQL and a complete e-commerce project.',
+    image: '/certificates/internshala-backend.jpg',
+    pdf: '/certificates/internshala-backend.pdf',
+    credential: '934mvidueiq',
+  },
+  {
+    id: 'internshala-frontend',
+    title: 'Front-end Web Development',
+    issuer: 'Internshala',
+    period: '2024',
+    status: 'Certified',
+    detail: '01 Feb 2024',
+    icon: 'Award',
+    note: 'Frontend training: semantic HTML, CSS, Bootstrap and dynamic JavaScript modules.',
+    image: '/certificates/internshala-frontend.jpg',
+    pdf: '/certificates/internshala-frontend.pdf',
+    credential: 'htdmvehaa1w',
+  },
+  {
+    id: 'infosys-reactjs',
+    title: 'React JS',
     issuer: 'Infosys Springboard',
     period: '2022',
     status: 'Certified',
-    detail: 'Full-stack JavaScript',
+    detail: '30 Nov 2022',
     icon: 'Award',
-    note: 'Structured training across the React + Node.js stack — components, services and integration.',
+    note: 'Verified Infosys course completion in React JS.',
+    image: '/certificates/infosys-reactjs.jpg',
+    pdf: '/certificates/infosys-reactjs.pdf',
+    credential: 'verify.onwingspan.com',
   },
   {
-    id: 'internshala',
-    title: 'Frontend & Backend Development',
-    issuer: 'Internshala',
-    period: '2023',
+    id: 'infosys-nodejs',
+    title: 'Node.js',
+    issuer: 'Infosys Springboard',
+    period: '2022',
     status: 'Certified',
-    detail: 'Web development',
+    detail: '30 Nov 2022',
     icon: 'Award',
-    note: 'End-to-end web development program covering frontend interfaces and backend services.',
+    note: 'Verified Infosys course completion in Node.js.',
+    image: '/certificates/infosys-nodejs.jpg',
+    pdf: '/certificates/infosys-nodejs.pdf',
+    credential: 'verify.onwingspan.com',
+  },
+  {
+    id: 'launched-global',
+    title: 'Mentorship Program — Cyber Security',
+    issuer: 'Launched Global',
+    period: 'Mentorship',
+    status: 'Completed',
+    detail: 'Certificate ID LEDCCN12987',
+    icon: 'Award',
+    note: 'Certificate of course completion for the Cyber Security mentorship / internship with Launched Global (Skill India aligned).',
+    image: '/certificates/launched-global-mentorship.jpg',
+    pdf: '/certificates/launched-global-mentorship.pdf',
+    credential: 'LEDCCN12987',
+  },
+  {
+    id: 'learnvern-c',
+    title: 'C Language in Hindi',
+    issuer: 'LearnVern',
+    period: '2019',
+    status: 'Certified',
+    detail: '19 Jun 2019 · LV87301',
+    icon: 'Award',
+    note: 'Early foundational certification in C programming.',
+    image: '/certificates/learnvern-c-language.jpg',
+    credential: 'LV87301',
   },
 ];
 
