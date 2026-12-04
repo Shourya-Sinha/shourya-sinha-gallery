@@ -4,6 +4,7 @@ import { TrafficProvider, useTraffic } from '@/hooks/useTraffic';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { navSections } from '@/data/profile';
 import Loader from '@/components/Loader';
+import GlobalBackground from '@/components/GlobalBackground';
 import Cursor from '@/components/Cursor';
 import Navbar from '@/components/Navbar';
 import VisitorBadge from '@/components/VisitorBadge';
@@ -12,13 +13,14 @@ import About from '@/components/About';
 import Experience from '@/components/Experience';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
+import Delivered from '@/components/Delivered';
 import LiveTraffic from '@/components/LiveTraffic';
 import Certifications from '@/components/Certifications';
 import Services from '@/components/Services';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
-const SECTION_IDS = [...navSections.map((s) => s.id), 'traffic'];
+const SECTION_IDS = [...navSections.map((s) => s.id), 'delivered', 'traffic'];
 
 function Shell() {
   const { reportSection } = useTraffic();
@@ -27,6 +29,7 @@ function Shell() {
 
   return (
     <>
+      <GlobalBackground />
       <Cursor />
       <Navbar active={active} />
       <VisitorBadge />
@@ -36,6 +39,7 @@ function Shell() {
         <Experience />
         <Skills />
         <Projects />
+        <Delivered />
         <LiveTraffic />
         <Certifications />
         <Services />

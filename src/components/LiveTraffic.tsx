@@ -212,7 +212,7 @@ export default function LiveTraffic() {
     <section id="traffic" className="relative scroll-mt-24 py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
-          index="04·B"
+          index="04·C"
           label="OPERATIONS"
           title="Live site telemetry."
           accent="telemetry."

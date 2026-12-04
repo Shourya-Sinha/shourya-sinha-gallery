@@ -220,83 +220,227 @@ export interface Project {
   overview: string;
   features: string[];
   stack: { name: string; icon: string }[];
-  mockup: 'workforce' | 'commerce' | 'classifier';
+  mockup: 'graph' | 'stream' | 'friday';
+  github?: string;
+  live?: string;
 }
 
 export const projects: Project[] = [
   {
-    id: 'workforce',
+    id: 'attack-path',
     index: '01',
-    title: 'Workforce & Finance Management Platform',
-    kind: 'ENTERPRISE / MOBILE + WEB',
-    badge: 'CLIENT · PRIVATE CODEBASE',
+    title: 'Intelligent Graph-Based Attack Path Discovery',
+    kind: 'AUTONOMOUS SECURITY / PLATFORM',
+    badge: 'FLAGSHIP · v2.5 · PUBLIC REPO',
     overview:
-      'A workforce operations platform covering people, attendance, money and approvals — with encrypted document storage and financial visibility across sites.',
+      'A production-hardened, 121-engine autonomous attack-graph platform. It turns raw findings into weighted attack graphs, quantifies risk in money, auto-fixes, hunts threats and generates zero-trust policies — with 100% free local AI.',
     features: [
-      'Employee management & onboarding',
-      'Attendance tracking',
-      'Salary and advance management',
-      'Approval workflows',
-      'AES-encrypted employee documents',
-      'Financial dashboards',
-      'Site expenditure & revenue tracking',
+      '121 selectable detection engines',
+      'Autonomous BOT — scheduled scan & auto-fix',
+      'Dijkstra critical paths to crown jewels',
+      'FAIR + 4,000× Monte Carlo financial risk',
+      'Threat-hunting query library',
+      'Zero-trust policy generation',
+      'Live WebSocket + SQLite persistence + metrics',
     ],
     stack: [
-      { name: 'React Native', icon: 'SiReact' },
-      { name: 'Node.js', icon: 'SiNodedotjs' },
-      { name: 'Express.js', icon: 'SiExpress' },
-      { name: 'MongoDB', icon: 'SiMongodb' },
-      { name: 'JWT', icon: 'SiJsonwebtokens' },
-      { name: 'AES', icon: 'LockKeyhole' },
-      { name: 'Redux', icon: 'SiRedux' },
+      { name: 'Python', icon: 'SiPython' },
+      { name: 'FastAPI', icon: 'SiFastapi' },
+      { name: 'React', icon: 'SiReact' },
+      { name: 'Vite', icon: 'SiVite' },
+      { name: 'SQLite', icon: 'SiSqlite' },
+      { name: 'Docker', icon: 'SiDocker' },
     ],
-    mockup: 'workforce',
+    mockup: 'graph',
+    github: 'https://github.com/Shourya-Sinha/Intelligent-Graph-Based-Attack-Path-Discovery',
   },
   {
-    id: 'commerce',
+    id: 'streamnova',
     index: '02',
-    title: 'Multivendor E-commerce Platform',
-    kind: 'COMMERCE / WEB',
-    badge: 'CLIENT · PRIVATE CODEBASE',
+    title: 'StreamNova',
+    kind: 'AUDIO + VIDEO / PLATFORM',
+    badge: 'PRODUCTION · PRIVATE CODEBASE',
     overview:
-      'A marketplace where vendors run their own storefronts — product listings, ratings, payments and dashboards for both customers and vendors.',
+      'An audio and video platform — a streaming-focused product build. The repository is private, so the full architecture walkthrough is available on request.',
     features: [
-      'Vendor dashboards',
-      'Product listings',
-      'Ratings and reviews',
-      'Payment integrations',
-      'Customer and vendor workflows',
+      'Unified audio + video platform',
+      'Streaming-first product experience',
+    ],
+    stack: [],
+    mockup: 'stream',
+  },
+  {
+    id: 'friday',
+    index: '03',
+    title: 'Friday — Personal Digital Assistant',
+    kind: 'PERSONAL AI / LOCAL ASSISTANT',
+    badge: 'PERSONAL · LOCAL-FIRST · PRIVATE',
+    overview:
+      'A personal, full-featured digital assistant that runs locally on your own machine — private by design. A personal build; the codebase stays private.',
+    features: [
+      'Local-first — runs on your own machine',
+      'Full-featured digital assistant',
+    ],
+    stack: [],
+    mockup: 'friday',
+  },
+];
+
+export interface Delivery {
+  id: string;
+  repo: string;
+  title: string;
+  client: string;
+  language?: string;
+  overview: string;
+  features: string[];
+  stack: { name: string; icon: string }[];
+  github?: string;
+  live?: string;
+  private?: boolean;
+  tree?: string[];
+}
+
+export const deliveries: Delivery[] = [
+  {
+    id: 'neuraread-admin',
+    repo: 'NeuraRead_Admin_Panel',
+    title: 'NeuraRead Admin Panel',
+    client: 'NEURAREAD · ADMIN CONSOLE',
+    language: 'JavaScript',
+    overview:
+      'MERN admin panel for the NeuraRead native application — a MUI-driven console to run books, users and platform statistics, backed by an Express API.',
+    features: [
+      'Authentication & admin sessions',
+      'Book management routes',
+      'User management',
+      'Platform statistics dashboard',
+      'Paginated data lists',
     ],
     stack: [
       { name: 'React', icon: 'SiReact' },
       { name: 'Node.js', icon: 'SiNodedotjs' },
       { name: 'Express.js', icon: 'SiExpress' },
       { name: 'MongoDB', icon: 'SiMongodb' },
+      { name: 'MUI', icon: 'SiMui' },
+      { name: 'Redux', icon: 'SiRedux' },
     ],
-    mockup: 'commerce',
+    github: 'https://github.com/Shourya-Sinha/NeuraRead_Admin_Panel',
+    tree: ['NeuraReadAdmin/', 'server/'],
   },
   {
-    id: 'classifier',
-    index: '03',
-    title: 'Adversarial Attack & Self-Improving URL Classifier',
-    kind: 'AI / SECURITY RESEARCH',
-    badge: 'RESEARCH · MCA CYBERSECURITY',
+    id: 'bookish-palace',
+    repo: 'bookish-palace',
+    title: 'Bookish Palace',
+    client: 'CLIENT DELIVERY',
     overview:
-      'A malicious-URL classifier studied under adversarial perturbation — probing model weaknesses and retraining iteratively so the model improves against its own attackers.',
+      'A delivered client build. The repository is private — full scope, stack and walkthrough are shared on request.',
+    features: [],
+    stack: [],
+    private: true,
+  },
+  {
+    id: 'neuraread-reader',
+    repo: 'NeuraRead_BookReader_App',
+    title: 'NeuraRead Book Reader App',
+    client: 'NEURAREAD · MOBILE',
+    language: 'JavaScript',
+    overview:
+      'React Native reader for Android & iOS — talks to a hosted render API, with Redux state and permission handling across old and new Android versions.',
     features: [
-      'Malicious URL classification',
-      'Adversarial perturbation evaluation',
-      'Model weakness analysis',
-      'Iterative retraining',
+      'Android + iOS from one codebase',
+      'PDF reading (react-native-pdf)',
+      'Redux + persisted state',
+      'JWT-based sessions',
+      'Contacts & file-storage access',
+      'Version-aware Android permissions',
     ],
     stack: [
-      { name: 'Python', icon: 'SiPython' },
-      { name: 'Scikit-Learn', icon: 'SiScikitlearn' },
-      { name: 'TensorFlow', icon: 'SiTensorflow' },
-      { name: 'NumPy', icon: 'SiNumpy' },
-      { name: 'Pandas', icon: 'SiPandas' },
+      { name: 'React Native', icon: 'SiReact' },
+      { name: 'Redux', icon: 'SiRedux' },
+      { name: 'Axios', icon: 'SiAxios' },
+      { name: 'JWT', icon: 'SiJsonwebtokens' },
+      { name: 'Android', icon: 'SiAndroid' },
+      { name: 'iOS', icon: 'SiApple' },
     ],
-    mockup: 'classifier',
+    github: 'https://github.com/Shourya-Sinha/NeuraRead_BookReader_App',
+    tree: ['android/', 'ios/', 'Redux/', 'CustomScreens/'],
+  },
+  {
+    id: 'multivendor',
+    repo: 'MultivenderClientTest',
+    title: 'Multivendor Commerce Client',
+    client: 'MULTIVENDOR · WEB',
+    language: 'JavaScript',
+    overview:
+      'MERN multivendor build with an admin panel — a feature-rich React + Vite storefront client, with a live demo on GitHub Pages.',
+    features: [
+      'Multivendor storefront workflows',
+      'Admin dashboard panel',
+      'MUI + Ant Design component systems',
+      'Multi-language i18n (react-i18next)',
+      'Live demo on GitHub Pages',
+    ],
+    stack: [
+      { name: 'React', icon: 'SiReact' },
+      { name: 'Vite', icon: 'SiVite' },
+      { name: 'MUI', icon: 'SiMui' },
+      { name: 'Ant Design', icon: 'SiAntdesign' },
+      { name: 'Node.js', icon: 'SiNodedotjs' },
+      { name: 'MongoDB', icon: 'SiMongodb' },
+    ],
+    github: 'https://github.com/Shourya-Sinha/MultivenderClientTest',
+    live: 'https://shourya-sinha.github.io/MultivenderClientTest',
+    tree: ['src/pages/', 'src/layouts/', 'src/routes/'],
+  },
+  {
+    id: 'bhawani-admin',
+    repo: 'bhawani_construction_admin_panel',
+    title: 'Bhawani Construction Admin Panel',
+    client: 'CONSTRUCTION · WEB',
+    language: 'JavaScript',
+    overview:
+      'Admin panel for a construction company site — an experiment in running an admin layer on a statically hosted GitHub page, with Axios calls out to the server.',
+    features: [
+      'Company sections — hero, services, projects, clients',
+      'Sidebar-driven admin navigation',
+      'Axios server-call layer',
+      'Static GitHub Pages hosting target',
+    ],
+    stack: [
+      { name: 'React', icon: 'SiReact' },
+      { name: 'Vite', icon: 'SiVite' },
+      { name: 'Axios', icon: 'SiAxios' },
+    ],
+    github: 'https://github.com/Shourya-Sinha/bhawani_construction_admin_panel',
+    tree: ['src/components/', 'src/callServer/'],
+  },
+  {
+    id: 'telegram-wallet',
+    repo: 'Telegram-Blockchain-Transactions',
+    title: 'Red Envelope Wallet · Telegram Mini App',
+    client: 'FINTECH · TELEGRAM',
+    language: 'TypeScript',
+    overview:
+      'Custodial Telegram Mini App wallet and crypto red-envelope system. Everyday actions stay off-chain on a PostgreSQL double-entry ledger; TRC20 USDT moves only at deposit and withdrawal boundaries.',
+    features: [
+      'grammY Telegram bot + Mini App wallet',
+      'Group red-envelope send & claim flows',
+      'PostgreSQL double-entry ledger (Prisma)',
+      'TRC20 USDT gateway via TronWeb',
+      'BullMQ workers + admin ops console',
+      'BigInt minor-unit money utilities',
+    ],
+    stack: [
+      { name: 'TypeScript', icon: 'SiTypescript' },
+      { name: 'React', icon: 'SiReact' },
+      { name: 'Express.js', icon: 'SiExpress' },
+      { name: 'PostgreSQL', icon: 'SiPostgresql' },
+      { name: 'Prisma', icon: 'SiPrisma' },
+      { name: 'Telegram', icon: 'SiTelegram' },
+    ],
+    github: 'https://github.com/Shourya-Sinha/Telegram-Blockchain-Transactions',
+    tree: ['apps/backend/', 'apps/frontend/', 'apps/admin/', 'packages/shared/'],
   },
 ];
 
