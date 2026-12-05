@@ -82,7 +82,7 @@ export default function PulseGrid() {
       ctx.clearRect(0, 0, w, h);
 
       // Square grid lines (the "squares").
-      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.022)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x <= w; x += GAP) {
@@ -121,13 +121,13 @@ export default function PulseGrid() {
           }
         }
         if (glow > 0) {
-          alpha = Math.min(1, alpha + glow * 0.85);
-          r = 1.1 + glow * 2.2;
+          alpha = Math.min(0.42, alpha + glow * 0.28);
+          r = 1.0 + glow * 1.1;
         }
         ctx.fillStyle = `rgba(${hue},${alpha})`;
-        if (glow > 0.25) {
-          ctx.shadowColor = `rgba(${hue},0.9)`;
-          ctx.shadowBlur = 12 * glow;
+        if (glow > 0.4) {
+          ctx.shadowColor = `rgba(${hue},0.45)`;
+          ctx.shadowBlur = 5 * glow;
         } else {
           ctx.shadowBlur = 0;
         }
@@ -141,11 +141,11 @@ export default function PulseGrid() {
       for (const wv of waves) {
         const a = Math.max(0, 1 - wv.r / (Math.hypot(w, h) * 0.55));
         if (a > 0) {
-          ctx.fillStyle = `rgba(${wv.hue},${0.55 * a})`;
-          ctx.shadowColor = `rgba(${wv.hue},0.9)`;
-          ctx.shadowBlur = 14 * a;
+          ctx.fillStyle = `rgba(${wv.hue},${0.26 * a})`;
+          ctx.shadowColor = `rgba(${wv.hue},0.45)`;
+          ctx.shadowBlur = 6 * a;
           ctx.beginPath();
-          ctx.arc(wv.x, wv.y, 2.6, 0, Math.PI * 2);
+          ctx.arc(wv.x, wv.y, 2.0, 0, Math.PI * 2);
           ctx.fill();
         }
       }
