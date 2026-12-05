@@ -6,6 +6,7 @@ import { SITE, hasLinkedIn } from '@/config';
 import ParticleField from './ParticleField';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
+import { apiFetch } from '@/lib/api';
 
 interface FormState {
   name: string;
@@ -68,9 +69,8 @@ export default function Contact() {
     if (Object.keys(errs).length) return;
     setStatus('sending');
     try {
-      const res = await fetch('/api/contact', {
+      const res = await apiFetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error('bad status');

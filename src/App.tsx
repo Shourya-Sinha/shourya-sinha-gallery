@@ -8,6 +8,7 @@ import GlobalBackground from '@/components/GlobalBackground';
 import Cursor from '@/components/Cursor';
 import Navbar from '@/components/Navbar';
 import VisitorBadge from '@/components/VisitorBadge';
+import UpdateBanner from '@/components/UpdateBanner';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
@@ -33,6 +34,7 @@ function Shell() {
       <Cursor />
       <Navbar active={active} />
       <VisitorBadge />
+      <UpdateBanner />
       <div className="relative z-10">
         <main>
           <Hero />

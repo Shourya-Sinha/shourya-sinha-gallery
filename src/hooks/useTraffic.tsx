@@ -4,6 +4,7 @@ import { emptySnapshot, uuid } from '@/lib/trafficTypes';
 import type { TrafficSnapshot } from '@/lib/trafficTypes';
 import { geoFromTimeZone } from '@/lib/geo';
 import type { VisitorGeo } from '@/lib/trafficTypes';
+import { apiFetch, streamUrl } from '@/lib/api';
 
 interface TrafficCtx {
   snapshot: TrafficSnapshot;
@@ -54,9 +55,8 @@ export function TrafficProvider({ children }: { children: ReactNode }) {
   const sendHit = useCallback(
     async (section: string, heartbeat = false) => {
       try {
-        const res = await fetch('/api/traffic/hit', {
+        const res = await apiFetch('/api/traffic/hit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             visitorId: ids.visitorId,
             sessionId: ids.sessionId,
@@ -94,7 +94,7 @@ export function TrafficProvider({ children }: { children: ReactNode }) {
     void sendHit('home');
     lastSection.current = 'home';
 
-    const es = new EventSource('/api/traffic/stream');
+    const es = new EventSource(streamUrl());
     esRef.current = es;
     es.onopen = () => setConnected(true);
     es.onmessage = (ev) => {

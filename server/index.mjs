@@ -2,12 +2,15 @@
 // Real, privacy-friendly live traffic: random visitor IDs, no IP logging.
 // Storage is a JSON file so it runs anywhere; swap for MongoDB by replacing load/save.
 import express from 'express';
-import cors from 'cors';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { securityHeaders, probeGuard, rateLimiter, csrfGuard, makeVersionGuard, bannedCount, ipKey } from './security.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
+const APP_VERSION = pkg.version;
+const MIN_CLIENT_VERSION = process.env.MIN_CLIENT_VERSION || APP_VERSION;
 const DATA_DIR = path.join(__dirname, 'data');
 const TRAFFIC_FILE = path.join(DATA_DIR, 'traffic.json');
 const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
@@ -163,10 +166,16 @@ function broadcast() {
 
 const app = express();
 app.disable('x-powered-by');
-app.use(cors());
+app.set('trust proxy', 1); // behind reverse proxy / preview proxy → correct client IP
+app.use(securityHeaders);
+app.use(probeGuard);
+app.use(rateLimiter);
 app.use(express.json({ limit: '16kb' }));
+app.use(csrfGuard);
+app.use(makeVersionGuard(APP_VERSION, MIN_CLIENT_VERSION));
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, uptime: process.uptime() }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, uptime: process.uptime(), version: APP_VERSION }));
+app.get('/api/version', (_req, res) => res.json({ version: APP_VERSION, minVersion: MIN_CLIENT_VERSION }));
 
 app.get('/api/traffic', (_req, res) => res.json(snapshot()));
 
@@ -283,15 +292,69 @@ app.use((err, _req, res, _next) => {
   res.status(400).json({ error: 'bad request' });
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[telemetry] listening on 0.0.0.0:${PORT} · serving dist: ${fs.existsSync(DIST)}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`[telemetry] v${APP_VERSION} listening on 0.0.0.0:${PORT} · serving dist: ${fs.existsSync(DIST)} · min client: ${MIN_CLIENT_VERSION}`);
 });
 
-process.on('SIGTERM', () => {
-  persistNow();
-  process.exit(0);
+// Slowloris / connection-exhaustion protection.
+server.headersTimeout = 15_000;
+server.requestTimeout = 30_000;
+server.keepAliveTimeout = 5_000;
+
+// Cap concurrent sockets per (hashed) IP.
+const conns = new Map();
+server.on('connection', (socket) => {
+  const key = ipKey({ ip: socket.remoteAddress, socket });
+  const n = (conns.get(key) || 0) + 1;
+  if (n > 40) {
+    socket.destroy();
+    return;
+  }
+  conns.set(key, n);
+  socket.on('close', () => {
+    const c = (conns.get(key) || 1) - 1;
+    if (c <= 0) conns.delete(key);
+    else conns.set(key, c);
+  });
 });
-process.on('SIGINT', () => {
+
+/* --------------------- Graceful shutdown + auto-recovery ------------------ */
+
+let shuttingDown = false;
+function gracefulShutdown(code = 0, reason = 'signal') {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[server] graceful shutdown (${reason}) — persisting state`);
   persistNow();
-  process.exit(0);
+  for (const res of clients) {
+    try { res.end(); } catch { /* closed */ }
+  }
+  clients.clear();
+  server.close(() => process.exit(code));
+  setTimeout(() => process.exit(code), 5000).unref();
+}
+
+process.on('SIGTERM', () => gracefulShutdown(0, 'SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown(0, 'SIGINT'));
+process.on('uncaughtException', (err) => {
+  console.error('[fatal] uncaughtException:', err);
+  gracefulShutdown(1, 'uncaughtException');
 });
+process.on('unhandledRejection', (err) => {
+  console.error('[fatal] unhandledRejection:', err);
+  gracefulShutdown(1, 'unhandledRejection');
+});
+
+// Watchdog: if an attack floods us (many banned IPs) or memory balloons,
+// gracefully restart — the supervisor brings the server back fresh.
+setInterval(() => {
+  if (shuttingDown) return;
+  const rss = process.memoryUsage().rss;
+  if (rss > 512 * 1024 * 1024) {
+    console.warn('[watchdog] high memory pressure — restarting');
+    gracefulShutdown(42, 'memory');
+  } else if (bannedCount() > 25) {
+    console.warn('[watchdog] attack flood detected — restarting');
+    gracefulShutdown(42, 'attack-flood');
+  }
+}, 15_000).unref();
