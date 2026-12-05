@@ -261,8 +261,21 @@ app.get('/api/messages/count', (_req, res) => res.json({ count: messages.length 
 
 const DIST = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(DIST)) {
-  app.use(express.static(DIST, { maxAge: '1h', index: 'index.html' }));
-  app.get(/^(?!\/api).*/, (_req, res) => res.sendFile(path.join(DIST, 'index.html')));
+  // Hashed assets can cache for an hour, but index.html must always revalidate
+  // so visitors immediately pick up new bundles (no stale-background bug).
+  app.use(
+    express.static(DIST, {
+      maxAge: '1h',
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache, no-transform');
+      },
+    })
+  );
+  app.get(/^(?!\/api).*/, (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.sendFile(path.join(DIST, 'index.html'));
+  });
 }
 
 app.use((err, _req, res, _next) => {
