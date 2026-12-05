@@ -1,0 +1,6 @@
+# All search engines welcome (Google, Bing, DuckDuckGo, Brave, Yandex, Apple…)
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://indrajeetkrshourya.online/sitemap.xml

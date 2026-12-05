@@ -13,6 +13,11 @@ export const SITE = {
   brand: 'SHOURYA',
   brandSuffix: '.DEV',
   fullName: 'Kumar Indrajeet',
+  // Canonical production domain (switch to .co.in here + index.html/sitemap/robots if you deploy there)
+  url: 'https://indrajeetkrshourya.online',
+  altUrl: 'https://indrajeetkrshourya.co.in',
+  nameVariants: ['Indrajeet Kumar', 'Shourya Sinha', 'Kumar Indrajeet', 'Shourya'],
+  ogImage: '/og-image.jpg',
 } as const;
 
 export const hasLinkedIn = SITE.linkedin.length > 0;

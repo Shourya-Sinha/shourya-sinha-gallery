@@ -2,26 +2,145 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#08090D" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Primary SEO -->
+    <title>Indrajeet Kumar (Shourya Sinha) — Full-Stack, AI &amp; Mobile Developer</title>
     <meta
       name="description"
-      content="Kumar Indrajeet (Shourya) — Full-Stack, AI & Mobile Developer with 5+ years of experience. React, Node.js, React Native, MongoDB and cybersecurity engineering."
+      content="Portfolio of Indrajeet Kumar, known as Shourya Sinha — Full-Stack, AI &amp; Mobile Developer with 5+ years building React, Node.js, React Native and cybersecurity systems. Explore live projects, certifications and delivered client work."
     />
-    <meta property="og:title" content="Shourya — Full-Stack · AI · Mobile Developer" />
+    <meta
+      name="keywords"
+      content="Indrajeet Kumar, Shourya Sinha, Kumar Indrajeet, Indrajeet Kumar Shourya, Shourya, Indrajeet, full stack developer, React developer, Node.js developer, React Native developer, AI developer, cybersecurity engineer, MCA cybersecurity, web developer Bihar, web developer Patna, software developer India, portfolio"
+    />
+    <meta name="author" content="Kumar Indrajeet (Shourya Sinha)" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="rating" content="general" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://indrajeetkrshourya.online/" />
+
+    <!-- Search engine verification (paste your codes when you add the domain to each console) -->
+    <!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_CODE" /> -->
+    <!-- <meta name="msvalidate.01" content="YOUR_BING_WEBMASTER_CODE" /> -->
+
+    <!-- Geo / local signals -->
+    <meta name="geo.region" content="IN-BR" />
+    <meta name="geo.placename" content="Patna, Bihar" />
+    <meta name="ICBM" content="25.61, 85.14" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Telegram, Discord, Slack, iMessage…) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Indrajeet Kumar · Shourya Sinha" />
+    <meta property="og:title" content="Indrajeet Kumar (Shourya Sinha) — Full-Stack, AI &amp; Mobile Developer" />
     <meta
       property="og:description"
-      content="A premium 3D interactive portfolio: scalable web applications, intelligent systems and mobile experiences."
+      content="Full-Stack, AI &amp; Mobile Developer with 5+ years building intelligent, secure digital experiences — React, Node.js, React Native &amp; cybersecurity. Live projects, certifications and delivered client work."
     />
-    <meta property="og:type" content="website" />
-    <title>Shourya — Full-Stack · AI · Mobile Developer</title>
+    <meta property="og:url" content="https://indrajeetkrshourya.online/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://indrajeetkrshourya.online/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://indrajeetkrshourya.online/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Indrajeet Kumar (Shourya Sinha) — Full-Stack, AI &amp; Mobile Developer portfolio" />
+    <meta property="og:image" content="https://indrajeetkrshourya.online/og-image-square.jpg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="profile:first_name" content="Indrajeet" />
+    <meta property="profile:last_name" content="Kumar" />
+    <meta property="profile:username" content="Shourya-Sinha" />
+
+    <!-- X / Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Indrajeet Kumar (Shourya Sinha) — Full-Stack, AI &amp; Mobile Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack, AI &amp; Mobile Developer — React, Node.js, React Native &amp; cybersecurity. Live projects, certifications and delivered client work."
+    />
+    <meta name="twitter:image" content="https://indrajeetkrshourya.online/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Indrajeet Kumar (Shourya Sinha) — developer portfolio" />
+
+    <!-- Icons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/favicon.svg" color="#FF174F" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Shourya Portfolio" />
+    <meta name="apple-mobile-web-app-title" content="Shourya" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#08090D" />
+    <meta name="msapplication-TileImage" content="/icon-192.png" />
+
+    <!-- Structured data: Person + WebSite + ProfilePage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://indrajeetkrshourya.online/#person",
+          "name": "Kumar Indrajeet",
+          "alternateName": ["Indrajeet Kumar", "Shourya Sinha", "Shourya", "Kumar Indrajeet Shourya", "Indrajeet Kumar Shourya"],
+          "givenName": "Indrajeet",
+          "familyName": "Kumar",
+          "jobTitle": "Full-Stack, AI & Mobile Developer",
+          "description": "Full-Stack, AI & Mobile Developer with 5+ years of experience building production-grade web, mobile and intelligent systems with React, Node.js, React Native and cybersecurity engineering.",
+          "url": "https://indrajeetkrshourya.online/",
+          "image": "https://indrajeetkrshourya.online/og-image.jpg",
+          "sameAs": ["https://github.com/Shourya-Sinha"],
+          "nationality": "Indian",
+          "address": { "@type": "PostalAddress", "addressLocality": "Patna", "addressRegion": "Bihar", "addressCountry": "IN" },
+          "knowsAbout": ["React", "Node.js", "React Native", "TypeScript", "Express.js", "MongoDB", "Three.js", "Python", "FastAPI", "Cybersecurity", "Full-Stack Development", "Mobile App Development", "AI Integration"],
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Amrita Vishwa Vidyapeetham" },
+            { "@type": "CollegeOrUniversity", "name": "Sunrise University" }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://indrajeetkrshourya.online/#website",
+          "url": "https://indrajeetkrshourya.online/",
+          "name": "Indrajeet Kumar (Shourya Sinha) — Portfolio",
+          "description": "Premium 3D interactive portfolio of Indrajeet Kumar (Shourya Sinha), Full-Stack, AI & Mobile Developer.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://indrajeetkrshourya.online/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://indrajeetkrshourya.online/#profilepage",
+          "url": "https://indrajeetkrshourya.online/",
+          "name": "Indrajeet Kumar (Shourya Sinha) — Portfolio",
+          "isPartOf": { "@id": "https://indrajeetkrshourya.online/#website" },
+          "mainEntity": { "@id": "https://indrajeetkrshourya.online/#person" }
+        }
+      ]
+    }
+    </script>
+
     <style>
       html { background: #08090d; }
     </style>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="font-family:sans-serif;color:#f5f5f7;background:#08090d;padding:2rem;text-align:center">
+        <h1>Indrajeet Kumar (Shourya Sinha)</h1>
+        <p>Full-Stack, AI &amp; Mobile Developer — React, Node.js, React Native &amp; Cybersecurity.</p>
+        <p>This interactive portfolio needs JavaScript enabled. View source work at
+          <a style="color:#ff174f" href="https://github.com/Shourya-Sinha">github.com/Shourya-Sinha</a>.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

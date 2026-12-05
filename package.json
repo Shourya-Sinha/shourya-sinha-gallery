@@ -1,16 +1,18 @@
 {
   "name": "shourya-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Premium 3D interactive developer portfolio — Kumar Indrajeet (Shourya)",
   "scripts": {
     "dev": "vite",
-    "api": "node server/index.mjs",
+    "api": "node server/supervisor.mjs",
+    "api:direct": "node server/index.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "start": "NODE_ENV=production node server/index.mjs",
-    "gen:earth": "node scripts/generate-earth-points.mjs"
+    "start": "NODE_ENV=production node server/supervisor.mjs",
+    "gen:earth": "node scripts/generate-earth-points.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.13.3",
