@@ -5,7 +5,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { securityHeaders, probeGuard, rateLimiter, csrfGuard, makeVersionGuard, bannedCount, ipKey } from './security.mjs';
+import { securityHeaders, probeGuard, rateLimiter, csrfGuard, makeVersionGuard, bannedCount, ipKey, isLoopback } from './security.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
@@ -304,7 +304,11 @@ server.keepAliveTimeout = 5_000;
 // Cap concurrent sockets per (hashed) IP.
 const conns = new Map();
 server.on('connection', (socket) => {
-  const key = ipKey({ ip: socket.remoteAddress, socket });
+  const peer = socket.remoteAddress || '';
+  // Behind Cloudflare Tunnel / local proxy every visitor arrives from loopback;
+  // Cloudflare handles connection-level DDoS, so don't lump them into one cap.
+  if (isLoopback(peer)) return;
+  const key = ipKey({ ip: peer, socket });
   const n = (conns.get(key) || 0) + 1;
   if (n > 40) {
     socket.destroy();

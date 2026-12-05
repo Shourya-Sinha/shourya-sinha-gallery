@@ -77,3 +77,72 @@ npm run build        # build the client (injects version)
 npm run api          # supervisor + server on :8787 (auto-recovery)
 # or: npm start      # production mode
 ```
+
+---
+
+## 8. GoDaddy + Cloudflare Tunnel + local laptop (your hosting plan)
+
+This is a valid, low-cost way to go live. Cloudflare gives you free HTTPS, DDoS
+protection and hides your home IP; the tunnel needs **no port-forwarding and no
+public IP** (works behind NAT/CGNAT). One Node server on `:8787` serves **both**
+the built frontend (`dist`) and the API, so a single tunnel hostname covers everything.
+
+### Step 1 — Domain + Cloudflare DNS
+1. Buy the domain at GoDaddy (e.g. `indrajeetkrshourya.online`).
+2. Add the site to Cloudflare (free plan). Cloudflare gives you 2 nameservers.
+3. At GoDaddy → DNS → change nameservers to the two Cloudflare nameservers.
+   (GoDaddy stays the registrar; Cloudflare now controls DNS.)
+
+### Step 2 — Run the app on the laptop
+```bash
+npm ci
+npm run build          # builds dist with the version injected
+npm run api            # supervisor + server on 0.0.0.0:8787 (serves dist + API)
+```
+Keep the laptop **awake 24/7** (disable sleep), on ethernet + a UPS if possible.
+Uptime matters for SEO — if the laptop is off, crawlers get errors.
+
+### Step 3 — Cloudflare Tunnel (cloudflared) on the laptop
+```bash
+# install cloudflared, then:
+cloudflared tunnel login                 # opens browser, pick your domain
+cloudflared tunnel create shourya        # creates tunnel + <TUNNEL_ID>.json
+cloudflared tunnel route dns shourya indrajeetkrshourya.online
+cloudflared tunnel route dns shourya www.indrajeetkrshourya.online
+```
+Create `~/.cloudflared/config.yml`:
+```yaml
+tunnel: <TUNNEL_ID>
+credentials-file: /home/you/.cloudflared/<TUNNEL_ID>.json
+ingress:
+  - hostname: indrajeetkrshourya.online
+    service: http://localhost:8787
+  - hostname: www.indrajeetkrshourya.online
+    service: http://localhost:8787
+  - service: http_status:404
+```
+Run it (as a service so it survives reboots):
+```bash
+cloudflared tunnel run shourya
+# or: sudo cloudflared service install
+```
+
+### Step 4 — Cloudflare dashboard settings
+- **SSL/TLS mode: Full** (the tunnel encrypts Cloudflare ↔ laptop; no origin cert needed).
+- Enable **Always Use HTTPS** and **HSTS** (the app also sends HSTS).
+- **Cache Rule**: bypass cache for `/api/*` (so live traffic/SSE/contact are never cached).
+  Static assets (`/assets/*`, images) can be cached at the edge.
+- Optional: turn on **Bot Fight Mode** / WAF for extra edge protection.
+
+### What happens / good to know
+- Visitors → `https://indrajeetkrshourya.online` → Cloudflare edge (TLS, CDN, DDoS)
+  → tunnel → your laptop `:8787`. Your home IP stays hidden.
+- **Real visitor IPs**: the server reads Cloudflare's `CF-Connecting-IP` (trusted only
+  from the local tunnel), so per-visitor rate limits/bans work correctly. The per-IP
+  socket cap is skipped for the loopback tunnel peer (Cloudflare handles connection floods).
+- **CSRF/origin guard** already allows `indrajeetkrshourya.online` + `www` (and `.co.in`).
+- **SEO**: submit the sitemap in Google Search Console + Bing Webmaster, then
+  `npm run indexnow`. Keep the laptop online so crawlers always reach it.
+- **Data**: traffic/messages persist in `server/data/*.json` on the laptop; back them up.
+- **If you later move to a VPS** for 24/7 uptime, the same `npm run api` works there —
+  just point the tunnel (or DNS) at the VPS instead.

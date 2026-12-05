@@ -5,9 +5,20 @@ import crypto from 'node:crypto';
 
 const SALT = crypto.randomBytes(16).toString('hex'); // ephemeral per process
 
+export const isLoopback = (ip) => ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+
+// Real visitor IP. Behind Cloudflare Tunnel, cloudflared connects from loopback
+// and Cloudflare sets CF-Connecting-IP to the true client — trust it only when
+// the peer is the local proxy (so a directly-exposed server can't be spoofed).
+export function clientIp(req) {
+  const peer = req.socket?.remoteAddress || '';
+  const cf = req.headers?.['cf-connecting-ip'];
+  if (cf && isLoopback(peer)) return String(cf);
+  return req.ip || peer || 'unknown';
+}
+
 export function ipKey(req) {
-  const ip = req.ip || req.socket?.remoteAddress || 'unknown';
-  return crypto.createHash('sha256').update(ip + SALT).digest('hex').slice(0, 16);
+  return crypto.createHash('sha256').update(clientIp(req) + SALT).digest('hex').slice(0, 16);
 }
 
 /* ----------------------------- Version gate ------------------------------ */
