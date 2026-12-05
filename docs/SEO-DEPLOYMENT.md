@@ -146,3 +146,40 @@ cloudflared tunnel run shourya
 - **Data**: traffic/messages persist in `server/data/*.json` on the laptop; back them up.
 - **If you later move to a VPS** for 24/7 uptime, the same `npm run api` works there —
   just point the tunnel (or DNS) at the VPS instead.
+
+---
+
+## 9. Contact-form email delivery (GoDaddy / Titan)
+
+The contact form **saves every message to `server/data/messages.json`** AND emails it
+to your inbox via SMTP. Email is sent through your GoDaddy **Titan Professional Email**.
+
+### Configure on your server (laptop/VPS)
+1. Copy the template: `cp .env.example .env`
+2. Edit `.env` and set the real mailbox password:
+   ```
+   SMTP_HOST=smtp.titan.email
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=support@anantainfratechsolutions.com
+   SMTP_PASS=<your Titan mailbox password>
+   CONTACT_TO=support@anantainfratechsolutions.com
+   ```
+   (`.env` is gitignored — the password is never committed.)
+3. Restart: `npm run api`. On startup you should see:
+   `[mailer] SMTP enabled → support@anantainfratechsolutions.com`
+4. Submit the contact form → the message arrives in your Titan inbox (Titan app /
+   GoDaddy webmail). **Reply-To** is set to the visitor's email, so hitting Reply
+   responds straight to them.
+
+### Notes
+- **From** must be the authenticated mailbox (`SMTP_USER`); the visitor's address goes
+  in **Reply-To** (prevents spoofing/rejection by Titan).
+- If SMTP is not configured, the form still works and messages are saved to disk;
+  the startup log says "SMTP not configured". The API response includes `emailed: true/false`.
+- Titan SMTP: host `smtp.titan.email`, port **465 (SSL)** or **587 (STARTTLS**, set
+  `SMTP_SECURE=false`). Use the mailbox password (or a Titan app password if enabled).
+- Delivery is rate-limited (5/hour per IP) + honeypot + validation, so it can't be
+  abused as a spam relay.
+- If email fails (wrong password/network), the message is still saved and the error
+  is logged server-side — nothing is lost.

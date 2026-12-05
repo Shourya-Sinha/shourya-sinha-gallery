@@ -1,11 +1,13 @@
 // Shourya.dev — telemetry + contact backend.
 // Real, privacy-friendly live traffic: random visitor IDs, no IP logging.
 // Storage is a JSON file so it runs anywhere; swap for MongoDB by replacing load/save.
+import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { securityHeaders, probeGuard, rateLimiter, csrfGuard, makeVersionGuard, bannedCount, ipKey, isLoopback } from './security.mjs';
+import { sendContactMail, mailEnabled, mailTarget } from './mailer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
@@ -235,7 +237,7 @@ app.post('/api/traffic/hit', (req, res) => {
   res.json({ ok: true, snapshot: snapshot() });
 });
 
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', async (req, res) => {
   const { name, email, subject, message, website } = req.body || {};
   if (clean(website, 200)) return res.status(400).json({ error: 'spam detected' }); // honeypot
   const n = clean(name, 120).trim();
@@ -261,7 +263,8 @@ app.post('/api/contact', (req, res) => {
   persistSoon();
   broadcast();
   console.log(`[contact] ${new Date(now).toISOString()} — ${n} <${e}>: ${s}`);
-  res.json({ ok: true });
+  const mail = await sendContactMail({ name: n, email: e, subject: s, message: m });
+  res.json({ ok: true, emailed: mail.sent });
 });
 
 app.get('/api/messages/count', (_req, res) => res.json({ count: messages.length }));
@@ -294,6 +297,11 @@ app.use((err, _req, res, _next) => {
 
 const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`[telemetry] v${APP_VERSION} listening on 0.0.0.0:${PORT} · serving dist: ${fs.existsSync(DIST)} · min client: ${MIN_CLIENT_VERSION}`);
+  console.log(
+    mailEnabled
+      ? `[mailer] SMTP enabled → ${mailTarget}`
+      : '[mailer] SMTP not configured — messages saved to disk only (set SMTP_USER + SMTP_PASS to enable email delivery)'
+  );
 });
 
 // Slowloris / connection-exhaustion protection.
