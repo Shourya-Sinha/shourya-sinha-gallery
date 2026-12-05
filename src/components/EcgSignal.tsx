@@ -50,7 +50,7 @@ export default function EcgSignal() {
       }
       ctx.strokeStyle = color;
       ctx.globalAlpha = alpha;
-      ctx.lineWidth = 1.7;
+      ctx.lineWidth = 1.0;
       ctx.shadowColor = color;
       ctx.shadowBlur = glow;
       ctx.stroke();
@@ -67,25 +67,25 @@ export default function EcgSignal() {
       const offset = time * 0.085;
       const baseY = h * 0.72;
       const amp = Math.min(90, h * 0.085);
-      trace(baseY, amp, period, offset, '#ff174f', 0.5, 16);
+      trace(baseY, amp, period, offset, '#ff174f', 0.22, 7);
 
       // Faint blue channel — upper area, slower drift.
-      trace(h * 0.24, amp * 0.5, period * 1.6, time * 0.05 + 200, '#5c7cff', 0.18, 10);
+      trace(h * 0.24, amp * 0.5, period * 1.6, time * 0.05 + 200, '#5c7cff', 0.09, 5);
 
       // Pulse head riding the main trace.
       const headX = w * 0.86;
       const u = (((headX + offset) % period) + period) % period / period;
       const headY = baseY - ecg(u) * amp;
       const beat = Math.max(0, ecg(u));
-      const r = 2.4 + beat * 3.2;
+      const r = 1.8 + beat * 2.0;
       const grad = ctx.createRadialGradient(headX, headY, 0, headX, headY, r * 5);
-      grad.addColorStop(0, 'rgba(255,23,79,0.85)');
+      grad.addColorStop(0, 'rgba(255,23,79,0.4)');
       grad.addColorStop(1, 'rgba(255,23,79,0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(headX, headY, r * 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#ff5c84';
+      ctx.fillStyle = 'rgba(255,92,132,0.55)';
       ctx.beginPath();
       ctx.arc(headX, headY, r, 0, Math.PI * 2);
       ctx.fill();
@@ -93,8 +93,8 @@ export default function EcgSignal() {
       // Expanding ring on each R peak.
       if (beat > 0.55 && !reduced) {
         const ringR = 8 + (beat - 0.55) * 60;
-        ctx.strokeStyle = 'rgba(255,23,79,0.5)';
-        ctx.globalAlpha = Math.max(0, 0.6 - (beat - 0.55));
+        ctx.strokeStyle = 'rgba(255,23,79,0.25)';
+        ctx.globalAlpha = Math.max(0, 0.3 - (beat - 0.55) * 0.5);
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(headX, headY, ringR, 0, Math.PI * 2);
@@ -104,9 +104,9 @@ export default function EcgSignal() {
 
       // HUD label.
       ctx.font = '9px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(150,152,165,0.4)';
+      ctx.fillStyle = 'rgba(150,152,165,0.25)';
       ctx.fillText('SYS // LIVE SIGNAL', 18, baseY + 26);
-      ctx.fillStyle = 'rgba(255,23,79,0.5)';
+      ctx.fillStyle = 'rgba(255,23,79,0.3)';
       ctx.fillText('●', 18 + ctx.measureText('SYS // LIVE SIGNAL').width + 8, baseY + 26);
 
       if (!reduced && !document.hidden) raf = requestAnimationFrame(draw);

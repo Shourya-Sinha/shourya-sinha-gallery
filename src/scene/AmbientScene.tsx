@@ -65,33 +65,33 @@ function Ambient({ reduced }: { reduced: boolean }) {
       {/* Big wireframe signal shell */}
       <mesh ref={shell}>
         <icosahedronGeometry args={[6.4, 1]} />
-        <meshBasicMaterial color="#ff174f" wireframe transparent opacity={0.07} depthWrite={false} />
+        <meshBasicMaterial color="#ff174f" wireframe transparent opacity={0.045} depthWrite={false} />
       </mesh>
       {/* Orbit rings */}
       <mesh ref={ringA} rotation-x={1.35}>
         <torusGeometry args={[7.4, 0.012, 8, 160]} />
-        <meshBasicMaterial color="#ff174f" transparent opacity={0.13} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color="#ff174f" transparent opacity={0.08} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       <mesh ref={ringB} rotation-x={1.95} rotation-y={0.5}>
         <torusGeometry args={[8.4, 0.009, 8, 160]} />
-        <meshBasicMaterial color="#5c7cff" transparent opacity={0.11} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color="#5c7cff" transparent opacity={0.06} blending={THREE.AdditiveBlending} depthWrite={false} />
       </mesh>
       {/* Satellite polyhedra */}
       <mesh ref={satA} position={[-6.2, 2.4, -3]}>
         <octahedronGeometry args={[0.9, 0]} />
-        <meshBasicMaterial color="#ff5c84" wireframe transparent opacity={0.18} depthWrite={false} />
+        <meshBasicMaterial color="#ff5c84" wireframe transparent opacity={0.11} depthWrite={false} />
       </mesh>
       <mesh ref={satB} position={[6.4, -2.6, -2.4]}>
         <icosahedronGeometry args={[0.75, 0]} />
-        <meshBasicMaterial color="#5c7cff" wireframe transparent opacity={0.16} depthWrite={false} />
+        <meshBasicMaterial color="#5c7cff" wireframe transparent opacity={0.09} depthWrite={false} />
       </mesh>
       {/* Core glow */}
       <sprite scale={[16, 16, 1]} position={[0, 0, -4]}>
-        <spriteMaterial map={getGlowTexture()} color="#350d1a" transparent opacity={0.28} depthWrite={false} blending={THREE.AdditiveBlending} />
+        <spriteMaterial map={getGlowTexture()} color="#350d1a" transparent opacity={0.18} depthWrite={false} blending={THREE.AdditiveBlending} />
       </sprite>
       {/* Data dust */}
       <points geometry={dust}>
-        <pointsMaterial size={0.07} vertexColors map={getGlowTexture()} transparent opacity={0.5} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
+        <pointsMaterial size={0.07} vertexColors map={getGlowTexture()} transparent opacity={0.32} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
       </points>
     </group>
   );
