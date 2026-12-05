@@ -6,6 +6,7 @@ dev-dist
 server/data/*.json
 .env
 .env.*
+!.env.example
 npm-debug.log*
 *.tsbuildinfo
 .venv-pdf/
